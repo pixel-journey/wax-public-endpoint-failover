@@ -28,3 +28,42 @@ export function firstUp(order: readonly string[], up: ReadonlySet<string>): { ok
   }
   return { ok: false, reason: "every origin in the list was down" };
 }
+
+export type RankedOrigin = {
+  origin: string;
+  index: number;
+  isUp: boolean;
+};
+
+/**
+ * Educational ranking of a short list for UI endpoint switchers.
+ * Does not probe the network — `up` is supplied by the caller.
+ */
+export function rankOrigins(
+  order: readonly string[],
+  up: ReadonlySet<string>
+):
+  | { ok: false; reason: string }
+  | { ok: true; ranked: RankedOrigin[]; firstUp: string | null; upCount: number } {
+  if (order.length < 1 || order.length > 5) return { ok: false, reason: "pass 1 to 5 origins" };
+  const seen = new Set<string>();
+  const ranked: RankedOrigin[] = [];
+  for (let i = 0; i < order.length; i++) {
+    const parsed = parseOrigin(order[i]);
+    if (!parsed.ok) return parsed;
+    if (seen.has(parsed.origin)) return { ok: false, reason: "origins must be unique" };
+    seen.add(parsed.origin);
+    ranked.push({
+      origin: parsed.origin,
+      index: i,
+      isUp: up.has(parsed.origin),
+    });
+  }
+  const first = ranked.find((r) => r.isUp);
+  return {
+    ok: true,
+    ranked,
+    firstUp: first?.origin ?? null,
+    upCount: ranked.filter((r) => r.isUp).length,
+  };
+}
