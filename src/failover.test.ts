@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WAX_MAINNET_CHAIN_ID, acceptChainInfo, firstUp } from "./failover";
+import { WAX_MAINNET_CHAIN_ID, acceptChainInfo, firstUp, rankOrigins } from "./failover";
 
 describe("failover", () => {
   it("skips the first origin and stops", () => {
@@ -8,6 +8,25 @@ describe("failover", () => {
       new Set(["https://wax.cryptolions.io"]),
     );
     expect(row).toEqual({ ok: true, origin: "https://wax.cryptolions.io", tried: 2 });
+  });
+
+  it("rankOrigins exposes each origin and agrees with firstUp", () => {
+    const order = [
+      "https://wax.greymass.com",
+      "https://wax.cryptolions.io",
+      "https://api.wax.alohaeos.com",
+    ];
+    const up = new Set(["https://wax.cryptolions.io"]);
+    const ranked = rankOrigins(order, up);
+    expect(ranked.ok).toBe(true);
+    if (!ranked.ok) return;
+    expect(ranked.upCount).toBe(1);
+    expect(ranked.firstUp).toBe("https://wax.cryptolions.io");
+    expect(ranked.ranked.map((r) => r.isUp)).toEqual([false, true, false]);
+    const pick = firstUp(order, up);
+    expect(pick.ok).toBe(true);
+    if (!pick.ok) return;
+    expect(pick.origin).toBe(ranked.firstUp);
   });
 
   it("refuses a list longer than five and a foreign chain id", () => {
