@@ -25,3 +25,10 @@ export function parseOrigin(input: string): { ok: false; reason: string } | { ok
   const port = url.port ? `:${url.port}` : "";
   return { ok: true, origin: `${url.protocol}//${url.hostname.toLowerCase()}${port}` };
 }
+
+/** True when parseOrigin accepts a public https origin (not localhost). */
+export function isPublicHttps(input: string): boolean {
+  const row = parseOrigin(input);
+  if (!row.ok) return false;
+  return row.origin.startsWith("https://") && !row.origin.includes("localhost") && !row.origin.includes("127.0.0.1");
+}
