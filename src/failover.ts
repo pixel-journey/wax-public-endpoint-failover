@@ -67,3 +67,13 @@ export function rankOrigins(
     upCount: ranked.filter((r) => r.isUp).length,
   };
 }
+
+/** True when the caller marked every origin down. Requests are not sent. */
+export function isAllDown(
+  order: readonly string[],
+  up: ReadonlySet<string>
+): { ok: false; reason: string } | { ok: true; allDown: boolean } {
+  const row = rankOrigins(order, up);
+  if (!row.ok) return row;
+  return { ok: true, allDown: row.upCount === 0 };
+}
