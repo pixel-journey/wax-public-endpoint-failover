@@ -77,3 +77,13 @@ export function isAllDown(
   if (!row.ok) return row;
   return { ok: true, allDown: row.upCount === 0 };
 }
+
+/** True when the caller marked at least one origin up. Requests are not sent. */
+export function hasAnyUp(
+  order: readonly string[],
+  up: ReadonlySet<string>
+): { ok: false; reason: string } | { ok: true; anyUp: boolean } {
+  const row = rankOrigins(order, up);
+  if (!row.ok) return row;
+  return { ok: true, anyUp: row.upCount > 0 };
+}
