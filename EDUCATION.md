@@ -1,9 +1,9 @@
 # Education — the next https origin, then stop
 
-> **Rung:** `npm test` passes (16). Requests are built and not sent.  
+> **Rung:** `npm test` builds requests and does not send them.  
 > **The test is the rule.** The WAX mainnet chain id below matched `get_info` on `wax.greymass.com` on 2026-11-20. The same string is pinned in [wax-multi-sig-proposal-builder-and-simulator](https://github.com/pixel-journey/wax-multi-sig-proposal-builder-and-simulator).
 
-Official: [docs.wax.io](https://docs.wax.io/) · policy: [POLICY.md](POLICY.md).
+Official: [docs.wax.io](https://docs.wax.io/) · policy: [POLICY.md](POLICY.md) · choices: [docs/CHOICES.md](docs/CHOICES.md).
 
 ## Learning outcomes
 
@@ -12,6 +12,7 @@ Official: [docs.wax.io](https://docs.wax.io/) · policy: [POLICY.md](POLICY.md).
 | Beginner | Accept only the pinned mainnet chain id |
 | Intermediate | Explain first-up, five-origin cap, waitMs boundary |
 | Masterclass | Separate chain, history, and Alcor host families; refuse HTTP 200 on the wrong chain |
+| Operator | Pick public guild vs own node vs Hyperion vs Atomic vs Alcor vs Light vs a directory, and back off a 429 |
 
 ---
 
@@ -64,11 +65,11 @@ Do not point Alcor paths at a chain RPC host.
 
 ### Common mistakes
 
-1. Trusting HTTP 200 without checking `chain_id`.  
-2. Putting more than five origins in the failover list.  
-3. Calling Alcor paths on a chain RPC host.  
-4. Using `http://` for public RPCs (localhost excepted in policy).  
-5. Claiming a continuous uptime SLA from educational unit tests.  
+1. Trusting HTTP 200 without checking `chain_id`.
+2. Putting more than five origins in the failover list.
+3. Calling Alcor paths on a chain RPC host.
+4. Using `http://` for public RPCs (localhost excepted in policy).
+5. Claiming a continuous uptime SLA from educational unit tests.
 6. Treating `executed: false` builders as proof a node answered.
 
 ### Attack → test
@@ -82,10 +83,34 @@ Do not point Alcor paths at a chain RPC host.
 
 ### Exercises
 
-1. Wrong chain id, status 200 — accept? (**No**.)  
-2. `waitMs` when elapsed equals timeout — remaining? (**0**.)  
-3. Does this lab send `get_info`? (**No**.)  
+1. Wrong chain id, status 200 — accept? (**No**.)
+2. `waitMs` when elapsed equals timeout — remaining? (**0**.)
+3. Does this lab send `get_info`? (**No**.)
 4. Max origins in the failover list? (**5**.)
+
+---
+
+## Operator — seven ways to host a read
+
+The full tradeoff, the security list, and the pages to re-check when a guild rotates are in [docs/CHOICES.md](docs/CHOICES.md). The tested core:
+
+| Call | Locked result |
+| --- | --- |
+| `picks("wax-balance", false)` | `public-chain` |
+| `picks("wax-balance", true)` | `own-nodeos` |
+| `covers("own-nodeos", "action-history")` | false. Your node is not Hyperion. |
+| `picks("action-history", true)` | `hyperion` |
+| `covers("light-api", "all-token-balances")` | true |
+| `covers("light-api", "action-history")` | false |
+| `picks("nft-sale", false)` | `atomic-api` |
+| `covers("atomic-api", "spot-book")` | false |
+| `picks("spot-book", false)` | `alcor-http` |
+| `picks("guild-health", true)` | `producer-directory` |
+| `sameHostList("chain", "hyperion")` | false |
+| `refusesFanOut(2)` | true |
+| `backoffMs(429, 1)` then 2, 3, 4 | **1000**, **2000**, **4000**, **8000** |
+| `backoffMs(404, 1)` | **0**. Switch host. Do not sleep. |
+| `keyStaysInWallet()` | true |
 
 ---
 
@@ -95,3 +120,4 @@ Do not point Alcor paths at a chain RPC host.
 - Private keys or signing
 - That the first origin is always healthy in production
 - A standing SLA or uptime guarantee
+- That every educational repo should grow to this size. Narrow display math stays narrow.
