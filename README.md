@@ -1,7 +1,7 @@
 # wax-public-endpoint-failover
 
 > **Trust label:** `educational-reference`  
-> **Status:** Core complete · choices · Hyperion · producers · table-rows · get_abi · browser history · voteproducer · claimrewards 2026-12-22
+> **Status:** Core complete · choices · Hyperion · producers · table-rows · get_abi · browser history · voteproducer · claimrewards · regproxy 2026-12-22
 
 Which WAX API to call, which kind of host may answer it, and how a UI fails over without stampeding the next guild.
 
@@ -10,6 +10,8 @@ Walk at most five https origins, in order, and stop at the first one marked up. 
 `src/producers.ts` builds unsent `get_info` and `get_producers` (limit max **50**). A head older than **180** seconds is stale and must not take a push. A URL with a path, including `bp.json`, is a website, not a chain origin. Course: [docs/PRODUCERS.md](docs/PRODUCERS.md).
 
 `src/voteProducer.ts` builds unsigned `eosio::voteproducer` — proxy **or** producer list, not both. A UI toggle is not a vote. Course: [docs/VOTEPRODUCER.md](docs/VOTEPRODUCER.md).
+
+`src/regProxy.ts` builds unsigned `eosio::regproxy` — opt in/out as proxy; **not** a vote. Course: [docs/REGPROXY.md](docs/REGPROXY.md).
 
 `src/claimRewards.ts` builds unsigned `eosio::claimrewards` — **no** client amount field. Course: [docs/CLAIMREWARDS.md](docs/CLAIMREWARDS.md).
 
