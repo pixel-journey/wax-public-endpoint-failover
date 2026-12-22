@@ -1,7 +1,7 @@
 # wax-public-endpoint-failover
 
 > **Trust label:** `educational-reference`  
-> **Status:** Core complete · choices pass 2026-12-16 · Hyperion query pass 2026-12-16 · producer freshness pass 2026-12-22 · table-rows pass 2026-12-22
+> **Status:** Core complete · choices pass 2026-12-16 · Hyperion query pass 2026-12-16 · producer freshness pass 2026-12-22 · table-rows pass 2026-12-22 · get_abi pass 2026-12-22
 
 Which WAX API to call, which kind of host may answer it, and how a UI fails over without stampeding the next guild.
 
@@ -10,6 +10,8 @@ Walk at most five https origins, in order, and stop at the first one marked up. 
 `src/producers.ts` builds unsent `get_info` and `get_producers` (limit max **50**). A head older than **180** seconds is stale and must not take a push. A URL with a path, including `bp.json`, is a website, not a chain origin. Course: [docs/PRODUCERS.md](docs/PRODUCERS.md).
 
 `src/tableRows.ts` builds unsent `get_table_rows`. **limit is required** (1–**100**). `reverse` without `lower_bound` is refused. A second page needs the last primary key as `lower_bound`, not `more:true` alone. Hyperion is the wrong family. Course: [docs/TABLE-ROWS.md](docs/TABLE-ROWS.md).
+
+`src/abi.ts` builds unsent `get_abi` on the **chain** family only. Cache max age **3600** s; force refresh after deploy. Hyperion is the wrong family. Course: [docs/ABI.md](docs/ABI.md).
 
 `rankOrigins` lists each origin with `isUp` for endpoint switcher UIs. `firstUp` still returns only the chosen origin and how many were tried. `src/options.ts` says an own node covers a balance and does not cover history, and that a 429 waits 1s, 2s, 4s, then 8s. `src/hyperion.ts` builds `get_actions` and refuses an unbounded ascending scan, a `*` filter, a limit above 100, and a skip above 1000.
 
