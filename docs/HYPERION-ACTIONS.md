@@ -1,18 +1,18 @@
-# Hyperion get_actions
+# Hyperion get_actions (browser)
 
-> **Trust:** `educational-reference`. `src/hyperionActions.ts` does not fetch.
+> **Trust:** `educational-reference`. Does not fetch.
+
+Full engine: `src/hyperion.ts` (`buildActions`, filter parse, asc bounds, skip max **1000**).
+Browser helper: `src/hyperionActions.ts` — **account is required**.
 
 | Rule | Result |
 | --- | --- |
-| Host family | **Hyperion** only — not chain, Atomic, Alcor, Light |
-| `limit` | **Required**, 1–100 |
-| `account` | Antelope name |
-| `filter` | Optional `contract` or `contract:action` |
-| `sort` | `asc` / `desc` (default desc) |
-| Legacy chain history | Often disabled on WAX public nodes — do not rely on `/v1/history/get_actions` |
+| Host family | **Hyperion** only |
+| `account` | **Required** in UI paths |
+| Global history (no account) | Refused for browser defaults |
+| `limit` | 1–100 |
+| `filter` | `contract:action` (see `parseFilter`) |
+| `sort=asc` without bound | Refused (Hyperion 400) |
+| Legacy `/v1/history/get_actions` | Often disabled on WAX — prefer Hyperion |
 
-Page with `skip` or time bounds (`after` / `before`). Do not omit `limit` and pull an account's full history from a public mirror.
-
-Related: [TABLE-ROWS.md](TABLE-ROWS.md) for chain tables; push-status `get_transaction` on [wax-offline-transaction-queue](https://github.com/pixel-journey/wax-offline-transaction-queue).
-
-Official: [Hyperion v2 API](https://hyperion.docs.eosrio.io/api/v2/).
+Course overview: [HYPERION.md](HYPERION.md). Official: [Hyperion v2](https://hyperion.docs.eosrio.io/api/v2/).
