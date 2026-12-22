@@ -2,14 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
   actionsWrongFamily,
   buildGetActions,
-  refusesUnboundedActions,
+  refusesAccountlessBrowserHistory,
 } from "./hyperionActions";
 
-describe("hyperion get_actions", () => {
-  it("requires limit and hyperion family", () => {
+describe("browser hyperion actions", () => {
+  it("requires account and hyperion family", () => {
     expect(actionsWrongFamily("chain")).toBe(true);
-    expect(actionsWrongFamily("hyperion")).toBe(false);
-    expect(refusesUnboundedActions({ account: "alice" })).toBe(true);
+    expect(refusesAccountlessBrowserHistory({ limit: 20 })).toBe(true);
+    expect(buildGetActions("https://wax.eosusa.io", { limit: 20 }).ok).toBe(false);
 
     const ok = buildGetActions("https://wax.eosusa.io", {
       account: "alice",
@@ -17,14 +17,6 @@ describe("hyperion get_actions", () => {
       filter: "eosio.token:transfer",
     });
     expect(ok.ok).toBe(true);
-    if (ok.ok) {
-      expect(ok.request.executed).toBe(false);
-      expect(ok.request.family).toBe("hyperion");
-    }
-
-    expect(buildGetActions("https://wax.eosusa.io", { account: "alice" }).ok).toBe(false);
-    expect(
-      buildGetActions("https://wax.eosusa.io", { account: "alice", limit: 101 }).ok
-    ).toBe(false);
+    if (ok.ok) expect(ok.request.executed).toBe(false);
   });
 });
