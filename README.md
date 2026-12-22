@@ -1,7 +1,7 @@
 # wax-public-endpoint-failover
 
 > **Trust label:** `educational-reference`  
-> **Status:** Core complete · choices pass 2026-12-16 · Hyperion query pass 2026-12-16 · producer freshness pass 2026-12-22 · table-rows pass 2026-12-22 · get_abi pass 2026-12-22
+> **Status:** Core complete · choices pass 2026-12-16 · Hyperion query pass 2026-12-16 · producer freshness pass 2026-12-22 · table-rows pass 2026-12-22 · get_abi pass 2026-12-22 · browser history account required 2026-12-22
 
 Which WAX API to call, which kind of host may answer it, and how a UI fails over without stampeding the next guild.
 
@@ -13,7 +13,7 @@ Walk at most five https origins, in order, and stop at the first one marked up. 
 
 `src/abi.ts` builds unsent `get_abi` on the **chain** family only. Cache max age **3600** s; force refresh after deploy. Hyperion is the wrong family. Course: [docs/ABI.md](docs/ABI.md).
 
-`rankOrigins` lists each origin with `isUp` for endpoint switcher UIs. `firstUp` still returns only the chosen origin and how many were tried. `src/options.ts` says an own node covers a balance and does not cover history, and that a 429 waits 1s, 2s, 4s, then 8s. `src/hyperion.ts` builds `get_actions` and refuses an unbounded ascending scan, a `*` filter, a limit above 100, and a skip above 1000.
+`rankOrigins` lists each origin with `isUp` for endpoint switcher UIs. `firstUp` still returns only the chosen origin and how many were tried. `src/options.ts` says an own node covers a balance and does not cover history, and that a 429 waits 1s, 2s, 4s, then 8s. `src/hyperion.ts` builds `get_actions` and refuses an unbounded ascending scan, a `*` filter, a limit above 100, and a skip above 1000. `src/hyperionActions.ts` requires **account** for browser history — [docs/HYPERION-ACTIONS.md](docs/HYPERION-ACTIONS.md).
 
 The course is [EDUCATION.md](EDUCATION.md). Host choices are [docs/CHOICES.md](docs/CHOICES.md). History queries are [docs/HYPERION.md](docs/HYPERION.md). `npm test` builds the requests and does not send them.
 
