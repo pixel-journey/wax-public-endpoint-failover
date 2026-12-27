@@ -1,11 +1,11 @@
 # wax-public-endpoint-failover
 
 > **Trust label:** `educational-reference`  
-> **Status:** Core complete · choices · Hyperion · producers · table-rows · get_abi · browser history · voteproducer · claimrewards · regproxy · endpoint switcher · Light API · Hyperion pagination 2026-12-27
+> **Status:** Core complete · choices · Hyperion · producers · table-rows · get_abi · browser history · voteproducer · claimrewards · regproxy · endpoint switcher · Light API · Hyperion pagination · origin health 2026-12-27
 
 Which WAX API to call, which kind of host may answer it, and how a UI fails over without stampeding the next guild.
 
-Walk at most five https origins, in order, and stop at the first one marked up. A custom origin is allowed, on that family's list only — [docs/ENDPOINT-SWITCHER.md](docs/ENDPOINT-SWITCHER.md). `get_info.chain_id` must be WAX mainnet before a chain origin is trusted. The demo page does not call hosts by default.
+Walk at most five https origins, in order, and stop at the first one marked up. A custom origin is allowed, on that family's list only — [docs/ENDPOINT-SWITCHER.md](docs/ENDPOINT-SWITCHER.md). Pure health bands from `get_info` + 429 cooldown — [docs/ORIGIN-HEALTH.md](docs/ORIGIN-HEALTH.md). `get_info.chain_id` must be WAX mainnet before a chain origin is trusted. The demo page does not call hosts by default.
 
 `src/producers.ts` builds unsent `get_info` and `get_producers` (limit max **50**). A head older than **180** seconds is stale and must not take a push. A URL with a path, including `bp.json`, is a website, not a chain origin. Course: [docs/PRODUCERS.md](docs/PRODUCERS.md).
 
@@ -31,6 +31,6 @@ The course is [EDUCATION.md](EDUCATION.md). Host choices are [docs/CHOICES.md](d
 npm test && npm run dev
 ```
 
-[POLICY.md](./POLICY.md) · [docs/API-MAP.md](docs/API-MAP.md) · [docs/USAGE-EXAMPLES.md](docs/USAGE-EXAMPLES.md) · [docs/ENDPOINT-SWITCHER.md](docs/ENDPOINT-SWITCHER.md) · [docs/LIGHT-API.md](docs/LIGHT-API.md) · [docs/HYPERION-PAGINATION.md](docs/HYPERION-PAGINATION.md)
+[POLICY.md](./POLICY.md) · [docs/API-MAP.md](docs/API-MAP.md) · [docs/USAGE-EXAMPLES.md](docs/USAGE-EXAMPLES.md) · [docs/ENDPOINT-SWITCHER.md](docs/ENDPOINT-SWITCHER.md) · [docs/ORIGIN-HEALTH.md](docs/ORIGIN-HEALTH.md) · [docs/LIGHT-API.md](docs/LIGHT-API.md) · [docs/HYPERION-PAGINATION.md](docs/HYPERION-PAGINATION.md)
 
 MIT — Pixel Journey
