@@ -3,6 +3,8 @@
 > **Trust label:** `educational-reference`  
 > **Status:** Core complete · choices · Hyperion · producers · table-rows · get_abi · browser history · voteproducer · claimrewards · regproxy · endpoint switcher · Light API · Hyperion pagination · origin health 2026-12-27
 
+A 429 that is `7` seconds old still costs `25` points. At `8` seconds the score is back to `100`. [SEVEN-SECONDS.md](SEVEN-SECONDS.md).
+
 Which WAX API to call, which kind of host may answer it, and how a UI fails over without stampeding the next guild.
 
 Walk at most five https origins, in order, and stop at the first one marked up. A custom origin is allowed, on that family's list only — [docs/ENDPOINT-SWITCHER.md](docs/ENDPOINT-SWITCHER.md). Pure health bands from `get_info` + 429 cooldown — [docs/ORIGIN-HEALTH.md](docs/ORIGIN-HEALTH.md). `get_info.chain_id` must be WAX mainnet before a chain origin is trusted. The demo page does not call hosts by default.
